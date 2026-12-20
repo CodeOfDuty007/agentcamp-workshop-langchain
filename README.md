@@ -1,108 +1,56 @@
-# 🤖 Building AI Chat Agents with LangChain, Chainlit & GitHub Models
+# Build a chat agent with LangChain and Chainlit
 
-> **A 90-minute hands-on workshop for tech conferences**
+![A chat message travels from a conversation to a model and two connected tools](docs/workshop.svg)
 
-Welcome to this practical workshop where you'll build a fully functional AI chat agent from scratch! By the end of this session, you'll have created an intelligent assistant that can have conversations, call external tools (like fetching weather data), and integrate with the Model Context Protocol (MCP).
+**AgentCamp 2026 · Beginner workshop · 90 minutes**
 
----
+Start with one response from GitHub Models. Stream it into a Chainlit chat, add a weather tool, then let the agent look up LangChain documentation through the Model Context Protocol (MCP).
 
-## 🎯 What You'll Build
+[Prerequisites](docs/00-prerequisites.md) · [Workshop chapters](SUMMARY.md) · [Reference code](solutions/) · [Troubleshooting](docs/99-troubleshooting.md)
 
-A conversational AI agent with:
-- **Real-time chat interface** powered by Chainlit
-- **LLM backbone** using GitHub Models (completely free!)
-- **Tool calling** capabilities (weather API integration)
-- **MCP integration** for extensible agent capabilities
+## Run a reference solution
 
-![Workshop Overview](./assets/overview.png)
+Use Python 3.10 or later and your own GitHub Models access. Work from this repository's root. For a guided build from a blank directory, start with [phase 1](docs/01-environment.md) instead.
 
----
-
-## 📚 Workshop Structure
-
-| Phase | Duration | Topic |
-|-------|----------|-------|
-| **0** | 5 min | Prerequisites & Setup Check |
-| **1** | 10 min | Environment Setup |
-| **2** | 10 min | GitHub Models Configuration |
-| **3** | 15 min | Your First Chainlit Chat App |
-| **4** | 15 min | Adding LangChain for LLM Power |
-| **5** | 20 min | Tool Calling with Weather API |
-| **6** | 15 min | MCP Integration |
-
-Each phase ends with a **✅ Checkpoint** where you'll verify everything works before moving on.
-
----
-
-## 🛠️ Tech Stack
-
-| Technology | Purpose | Version |
-|------------|---------|---------|
-| Python | Runtime | 3.10+ |
-| Chainlit | Chat UI Framework | 2.x |
-| LangChain | LLM Orchestration | 0.3.x |
-| GitHub Models | Free LLM API | Latest |
-| WeatherAPI | Tool Demo | Free Tier |
-| MCP | Agent Protocol | 1.x |
-
----
-
-## 🚀 Quick Start
-
-```bash
-# Clone or create the workshop folder
-mkdir langchain-chainlit-workshop
-cd langchain-chainlit-workshop
-
-# Follow the phases in order starting from:
-# 📖 docs/00-prerequisites.md
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
 ```
 
----
+Set `GITHUB_TOKEN` in the local `.env` file following [the GitHub Models guide](docs/02-github-models.md). Add `WEATHER_API_KEY` for the weather demo in phases 5 and 6. Keep both values private. Usage and rate limits depend on the provider.
 
-## 📁 Project Structure
-
-```
-langchain-chainlit-workshop/
-├── README.md                 # You are here
-├── SUMMARY.md               # GitBook navigation
-├── docs/
-│   ├── 00-prerequisites.md  # What you need before starting
-│   ├── 01-environment.md    # Python & dependencies setup
-│   ├── 02-github-models.md  # Getting your free API access
-│   ├── 03-chainlit-basics.md # First chat application
-│   ├── 04-langchain.md      # LLM integration
-│   ├── 05-tool-calling.md   # Weather API tools
-│   └── 06-mcp-integration.md # MCP setup
-├── solutions/               # Complete code for each phase
-│   ├── phase-03/
-│   ├── phase-04/
-│   ├── phase-05/
-│   └── phase-06/
-└── assets/                  # Images and diagrams
+```sh
+python solutions/phase-02/test_github_models.py
+chainlit run solutions/phase-03/app.py -w
 ```
 
----
+The first command requests a short greeting. The second starts the chat UI. Use the local URL printed by Chainlit. Once a reply streams into the window, stop the server with Ctrl+C and try a later phase.
 
-## 👨‍🏫 For Workshop Facilitators
+## Workshop route
 
-### Before the Workshop
-1. Ensure attendees have received the prerequisites checklist
-2. Have backup GitHub tokens ready for attendees who forgot
-3. Test the WeatherAPI endpoint is responding
-4. Prepare a hotspot/backup internet option
+| Time | Guide | Checkpoint |
+| ---: | --- | --- |
+| 5 min | [0 · Prerequisites](docs/00-prerequisites.md) | Verify Python and account access |
+| 10 min | [1 · Environment](docs/01-environment.md) | Activate the environment and import the dependencies |
+| 10 min | [2 · GitHub Models](docs/02-github-models.md) | [Receive a model response](solutions/phase-02/test_github_models.py) |
+| 15 min | [3 · Chainlit](docs/03-chainlit-basics.md) | [Stream a reply](solutions/phase-03/app.py) |
+| 15 min | [4 · LangChain](docs/04-langchain.md) | [Create the agent](solutions/phase-04/app.py) |
+| 20 min | [5 · Tool calling](docs/05-tool-calling.md) | [Look up the weather](solutions/phase-05/) |
+| 15 min | [6 · MCP](docs/06-mcp-integration.md) | [Connect the documentation server](solutions/phase-06/) |
 
-### During the Workshop
-- Each phase has a checkpoint - don't proceed until 80%+ have passed
-- The `solutions/` folder contains working code for each phase
-- Common issues are documented at the end of each phase
+## The final exercise
 
----
+```sh
+cd solutions/phase-06
+chainlit run app.py -w
+```
 
-## 📝 License
+Try “What's the weather in Delhi?” and “How does LangChain define a tool?” Watch which tool the agent selects for each question. The second request needs network access to the LangChain documentation server.
 
-This workshop material is provided under the MIT License. Feel free to use, modify, and distribute for your own workshops and training sessions.
+For a live session, verify the model and weather service beforehand. If a participant gets stuck, compare their files with the matching phase in [solutions/](solutions/) before moving on.
 
----
+## Credits and license
 
-**Ready to start? Head to [Prerequisites](docs/00-prerequisites.md)! 👉**
+This is a fork of [indcoder's AgentCamp workshop](https://github.com/indcoder/agentcamp-workshop-langchain). The upstream workshop materials are offered under the MIT License.
